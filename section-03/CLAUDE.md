@@ -1,0 +1,46 @@
+# orders-api — Claude Context
+
+## Project
+Spring Boot 3 REST API for order management.
+Java 21, Maven, PostgreSQL, Flyway migrations.
+
+## Package Structure
+Root package: com.example.orders
+- controller/    — @RestController classes only, no business logic
+- service/       — interfaces + impl/ subdirectory for implementations
+- repository/    — Spring Data JPA repositories
+- domain/        — @Entity classes and value objects
+- dto/           — request/response DTOs (no JPA annotations on DTOs)
+- config/        — Spring configuration classes
+- exception/     — custom exceptions and @RestControllerAdvice
+
+## Coding Rules
+- Constructor injection only — never @Autowired on fields
+- No Lombok — use plain Java records for DTOs, regular classes for entities
+- Services must be defined as interfaces; implementations go in service/impl/
+- Error responses use Spring Boot 3 ProblemDetail (RFC 7807) — no custom wrappers
+- All controller endpoints must have explicit @Operation annotations (springdoc)
+
+## Database
+- PostgreSQL only — no H2, not even for tests
+- Flyway for all schema changes — never use spring.jpa.hibernate.ddl-auto=create
+- Migration files: src/main/resources/db/migration/V{n}__{description}.sql
+- Always include a rollback comment at the top of each migration
+
+## JPA Rules
+- FetchType.LAZY on all @ManyToOne and @OneToMany by default
+- Never cascade DELETE without an explicit comment explaining why
+- @Transactional belongs on the service implementation, not the controller
+
+## Testing
+- JUnit 5 + Mockito + AssertJ — no JUnit 4
+- Use Testcontainers for any test touching the database — never mock the DB layer
+- Integration test classes end in IT (e.g. OrderServiceIT)
+- Unit test classes end in Test (e.g. OrderServiceTest)
+- Prefer AssertJ assertThat() over JUnit assertEquals()
+
+## What NOT to Do
+- No field injection (@Autowired on fields)
+- No @Data or @Builder from Lombok
+- No spring.jpa.hibernate.ddl-auto=create or update in any profile
+- No hardcoded credentials anywhere in the codebase

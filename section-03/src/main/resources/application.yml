@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: orders-api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orders_db
+    username: orders_user
+    password: orders_pass
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # validate: schema must match entities — never 'create' or 'update' in any profile
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        # default_batch_fetch_size: 20  — disabled to demonstrate N+1 problem in lecture 09
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, prometheus
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    root: INFO
+    com.example.orders: DEBUG
+    org.hibernate.SQL: INFO

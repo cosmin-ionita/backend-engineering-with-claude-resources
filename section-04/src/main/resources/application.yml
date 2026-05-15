@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: orders-api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orders_db
+    username: orders_user
+    password: orders_pass
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # validate: schema must match entities — never 'create' or 'update' in any profile
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: false
+        default_batch_fetch_size: 20
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+# JWT configuration — used by JwtTokenService in Section 4
+jwt:
+  secret: orders-api-jwt-secret-key-that-is-at-least-256-bits-long-for-hs256
+  expiration-ms: 900000        # 15 minutes
+  refresh-expiration-ms: 604800000  # 7 days
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, prometheus
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    root: INFO
+    com.example.orders: DEBUG
+    org.hibernate.SQL: INFO

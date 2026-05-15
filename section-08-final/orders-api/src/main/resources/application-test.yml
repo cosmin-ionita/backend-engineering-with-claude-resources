@@ -1,0 +1,9 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: false
+
+# Datasource is overridden by Testcontainers in integration tests.
+# For unit tests that don't touch the DB, this profile simply disables JPA validation.
